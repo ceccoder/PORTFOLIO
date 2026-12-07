@@ -89,52 +89,123 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-5xl px-6">
+      <main id="top" className="relative overflow-hidden">
+        <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+
+        <div className="relative mx-auto max-w-5xl px-6">
         {/* Hero Section */}
-        <section className="py-20 sm:py-28">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/25 bg-sky-500/10 px-3.5 py-1.5 font-mono text-xs text-sky-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-            {PROFILE.availability}
-          </div>
+        <section className="py-16 sm:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left: Identity & CTAs */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 font-mono text-xs text-sky-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
+                </span>
+                {PROFILE.availability}
+              </div>
 
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {PROFILE.name}
-          </h1>
+              <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                Hi, I&apos;m{' '}
+                <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+                  {PROFILE.name}
+                </span>
+              </h1>
 
-          <p className="mt-3 font-mono text-sm text-sky-400 sm:text-base">
-            {PROFILE.role}
-          </p>
+              <p className="mt-4 font-mono text-sm text-zinc-300 sm:text-base">
+                {PROFILE.role}
+              </p>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            {PROFILE.summary}
-          </p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
+                {PROFILE.summary}
+              </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-sky-400"
-            >
-              Explore Projects
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900"
-            >
-              <Github className="h-4 w-4" />
-              github.com/{PROFILE.handle}
-            </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900"
-            >
-              <Linkedin className="h-4 w-4" />
-              LinkedIn
-            </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400"
+                >
+                  Explore Projects
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900"
+                >
+                  <Github className="h-4 w-4" />
+                  github.com/{PROFILE.handle}
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Live Engineering Status Terminal */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/80 shadow-2xl shadow-black/50 backdrop-blur">
+                <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-950/70 px-4 py-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                  </div>
+                  <span className="font-mono text-[11px] text-zinc-400">
+                    ~/ceccoder — overview
+                  </span>
+                </div>
+
+                <div className="space-y-4 p-5 font-mono text-xs leading-relaxed">
+                  <div>
+                    <p className="text-zinc-500">$ whoami</p>
+                    <p className="mt-0.5 text-zinc-200">
+                      Muzammil Raza · BTech CSE (2nd Year)
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-zinc-500">$ pytest --portfolio</p>
+                    <p className="mt-0.5 text-emerald-400">
+                      ✓ 95 passed, 0 failed across 4 flagship repos
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-zinc-500">$ cat flagship.txt</p>
+                    <p className="mt-0.5 text-sky-300">
+                      NAVIA · Vishwakarma Award Phase 3 (IIT Indore)
+                    </p>
+                    <p className="text-zinc-400">
+                      FastAPI · NetworkX · Flutter · ESP32-C3 BLE
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-zinc-500">$ git log --oss -1</p>
+                    <p className="mt-0.5 text-zinc-200">
+                      CNCF Meshery ·{' '}
+                      <a
+                        href={OPEN_SOURCE.prUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sky-400 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-300"
+                      >
+                        PR {OPEN_SOURCE.prNumber}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Engineering Signals Strip */}
@@ -441,6 +512,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <footer className="border-t border-zinc-800/80 py-8">
